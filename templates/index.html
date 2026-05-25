@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Movie Recommendation System</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🎬 Movie Recommendation System</h1>
+
+    <p>Select a movie and get recommendations</p>
+
+    <select id="movieSelect">
+
+        <option value="">
+            Select Movie
+        </option>
+
+        {% for movie in movies %}
+
+        <option value="{{ movie }}">
+            {{ movie }}
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <button onclick="recommendMovie()">
+        Recommend
+    </button>
+
+    <div id="results"></div>
+
+</div>
+
+<script
+    src="{{ url_for('static', filename='script.js') }}">
+</script>
+
+</body>
+</html>
